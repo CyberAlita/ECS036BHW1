@@ -55,21 +55,21 @@ This but was located because there was a compiling error on line 36.
 
 ### Description
 
-This bug is that sscanf is looking for an array to write to, but only has the value of the integer at i. 
+This bug is that sscanf is looking for an array to write to, but only has the value of the integer at i. There is also a bugsince ar_out should start at index 0, but currently starts at 1.
 
 ### Fix
 
-By adding an ampersand to the front of ar_out[i], I made it instead pass by reference. This now passes the address tat the array is at, rather than the value that the array holds at i.
+By adding an ampersand to the front of ar_out[i], I made it instead pass by reference. This now passes the address tat the array is at, rather than the value that the array holds at i. Also subtract 1 from the index of ar_out to ensure it starts from 0.
 
 ```c++
-    sscanf(argv[i], "%d", &ar_out[i]);
+    sscanf(argv[i], "%d", &ar_out[i - 1]);
 ```
 
 ### Bug 3
 
 ### Location
 
-17
+#17 (formatting.cpp)
 
 ```c++
   for(int i = 0; i < len; --i){
