@@ -1,9 +1,9 @@
 # Google Test And Debugging Writeup
 
 ## Things I Thought To Test
-1. Thing 1
-2. Thing 2
-3. Thing 3
+1. See if an array containing {1, 2, 3} copies exactly as 1 2 3.
+2. See if an array containing {2, 3, 1} sorts into 1 2 3.
+3. See if an array containing {1, 2, 3} copies exactly as 1 2 3.
 ...
 
 ## Bugs
@@ -13,25 +13,29 @@
 ### Location
 
 Line number(s) of the bugs.
+Line #36 (sorting.cpp)
 
 ```c++
-Copy of the buggy code
+int* copy = ar;
 ```
 
 ### How the bug was located
 
-Explain how you found the bug
+I found this bug by noticing the fail of the compiler because of the unused variable len. This indicated that the length of the array was not being used, indicating the array wasn't being copied for the length of the array.
 
 ### Description
 
-Describe the bug
+This bug copies the address of ar to int copy, rather than the content of ar. 
 
 ### Fix 
 
-Explain how you fixed the bug
+I fixed this by ensuring that copy's pointer pointed to a new array and then ensuring that each value in ar got copied to copy.
 
 ```c++
-Copy of the fixed code
+  int* copy = new int[len];
+  for (int i = 0; i < len; ++i) {
+    copy[i] = ar[i];
+  }
 ```
 
 ### Bug 2
@@ -39,49 +43,50 @@ Copy of the fixed code
 ### Location
 
 Line number(s) of the bugs.
+Line #36 (formatting.cpp)
 
 ```c++
-Copy of the buggy code
+    sscanf(argv[i], "%d", ar_out[i]);
 ```
 
 ### How the bug was located
 
-Explain how you found the bug
+This but was located because there was a compiling error on line 36. 
 
 ### Description
 
-Describe the bug
+This bug is that sscanf is looking for an array to write to, but only has the value of the integer at i. 
 
 ### Fix
 
-Explain how you fixed the bug
+By adding an ampersand to the front of ar_out[i], I made it instead pass by reference. This now passes the address tat the array is at, rather than the value that the array holds at i.
 
 ```c++
-Copy of the fixed code
+    sscanf(argv[i], "%d", &ar_out[i]);
 ```
 
 ### Bug 3
 
 ### Location
 
-Line number(s) of the bugs.
+17
 
 ```c++
-Copy of the buggy code
+  for(int i = 0; i < len; --i){
 ```
 
 ### How the bug was located
 
-Explain how you found the bug
+When looking through the formatting.cpp file to understand what the code was doing, I realized that it was printing through an array starting from i = 0.
 
 ### Description
 
-Describe the bug
+Reducing i in the for loop instead of increasing it will cause ar[-1] and ar [-2], etc. to print, which will break the code. If it's printing through an array, i should be increasing.
 
 ### Fix
 
-Explain how you fixed the bug
+Changed --i to i++.
 
 ```c++
-Copy of the fixed code
+  for(int i = 0; i < len; i++){
 ```
