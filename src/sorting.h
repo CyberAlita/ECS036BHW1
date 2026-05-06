@@ -6,8 +6,8 @@
 #define TESTINGANDDEBUGGING_SORTING_H
 int* get_sorted(int* ar, int len);
 void make_sorted(int* ar, int len);
-int* copy_array(int * ar, int len);
-int min_index_of_array(int* ar, int len);
+int* copy_array(const int * ar, int len);
+int min_index_of_array(const int* ar, int len);
 void swap(int* a, int* b);
 
 #endif //TESTINGANDDEBUGGING_SORTING_H
